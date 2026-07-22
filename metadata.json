@@ -1,0 +1,6 @@
+{
+  "name": "SymbioMemory",
+  "description": "Living Memory Ecosystems & AI Symbiosis Protocols powered by Base44 onchain signals and hybrid graph-vector intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
