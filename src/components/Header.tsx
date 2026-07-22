@@ -1,9 +1,9 @@
 import React from 'react';
-import { Sparkles, Layers, Cpu, Search, ShieldCheck, Terminal, FileCode2, PlusCircle, Coins, TrendingUp } from 'lucide-react';
+import { Sparkles, Layers, Cpu, Search, ShieldCheck, Terminal, FileCode2, PlusCircle, Coins, TrendingUp, Globe } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture';
-  setActiveTab: (tab: 'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture') => void;
+  activeTab: 'landing' | 'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture';
+  setActiveTab: (tab: 'landing' | 'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture') => void;
   userCredits: number;
   onPlantSeed: () => void;
 }
@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Logo */}
       <div 
         className="flex items-center gap-3 cursor-pointer group"
-        onClick={() => setActiveTab('ecosystem')}
+        onClick={() => setActiveTab('landing')}
       >
         <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-violet-500 flex items-center justify-center p-[2px] shadow-[0_0_15px_rgba(34,211,238,0.3)] group-hover:scale-105 transition-transform">
           <div className="w-full h-full bg-[#020408] rounded-full flex items-center justify-center">
@@ -38,6 +38,18 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Navigation Links */}
       <nav className="hidden lg:flex items-center gap-1 bg-white/[0.02] border border-white/5 p-1 rounded-full text-xs font-semibold tracking-wider uppercase">
+        <button
+          onClick={() => setActiveTab('landing')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all ${
+            activeTab === 'landing'
+              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(34,211,238,0.2)]'
+              : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+          }`}
+        >
+          <Globe className="w-3.5 h-3.5" />
+          Landing
+        </button>
+
         <button
           onClick={() => setActiveTab('ecosystem')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all ${

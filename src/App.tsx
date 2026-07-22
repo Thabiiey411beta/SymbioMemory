@@ -12,11 +12,12 @@ import { ApiPlaygroundView } from './components/ApiPlaygroundView';
 import { SaasPortalView } from './components/SaasPortalView';
 import { ArchitectureSpecView } from './components/ArchitectureSpecView';
 import { TradingDashboardView } from './components/TradingDashboardView';
+import { LandingPageView } from './components/LandingPageView';
 import { ContributionModal } from './components/ContributionModal';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture'>('ecosystem');
+  const [activeTab, setActiveTab] = useState<'landing' | 'ecosystem' | 'canvas' | 'symbiosis' | 'query' | 'staking' | 'trading' | 'api' | 'saas' | 'architecture'>('ecosystem');
   const [seeds, setSeeds] = useState<MemorySeed[]>(INITIAL_SEEDS);
   const [selectedSeed, setSelectedSeed] = useState<MemorySeed>(INITIAL_SEEDS[0]);
   const [contributions, setContributions] = useState<Contribution[]>(INITIAL_CONTRIBUTIONS);
@@ -133,6 +134,10 @@ export default function App() {
 
       {/* Main Dynamic View Area */}
       <main className="flex-1 flex overflow-hidden relative">
+        {activeTab === 'landing' && (
+          <LandingPageView onLaunchApp={() => setActiveTab('trading')} />
+        )}
+
         {activeTab === 'ecosystem' && (
           <EcosystemView
             seeds={seeds}
