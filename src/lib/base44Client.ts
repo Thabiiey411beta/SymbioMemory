@@ -32,9 +32,11 @@ export class Base44Client {
   private endpoint: string;
   private apiKey: string;
 
-  constructor(endpoint = 'https://api.base44.io/v1', apiKey = 'b44_live_symbiomemory_0x9f') {
+  constructor(endpoint = 'https://api.base44.io/v1', apiKey?: string) {
+    // API key comes from the caller or VITE_BASE44_API_KEY — never hardcode it here.
+    const metaEnv = (import.meta as unknown as { env?: Record<string, string> }).env;
+    this.apiKey = apiKey ?? metaEnv?.VITE_BASE44_API_KEY ?? '';
     this.endpoint = endpoint;
-    this.apiKey = apiKey;
   }
 
   /**
